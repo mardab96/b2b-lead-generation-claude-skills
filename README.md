@@ -1,5 +1,7 @@
 # 30 Claude Skills for B2B Lead Generation
 
+Full guide: [30 Claude Skills for B2B Lead Generation](https://adlume.co/blog/claude-skills-b2b-lead-generation/) on the AdLume blog.
+
 A pack of 30 production-ready Claude Skills for B2B lead generation.
 
 Skills 1 to 20 cover the leads that come to you: targeting, landing pages, lead quality, CRM feedback and sales handoff. They assume a form gets filled in.
