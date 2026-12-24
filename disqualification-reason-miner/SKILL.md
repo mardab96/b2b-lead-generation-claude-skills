@@ -37,6 +37,10 @@ Do not use this skill for broad lead-generation advice without source, CRM, sale
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- Reason codes must be one field with fixed values. If "Other" or free text is over 20% of reasons, fix the taxonomy before reading patterns [heuristic].
+- Split reasons into fixable upstream (wrong audience, wrong promise, bad form) and constraints that usually cannot be fixed upstream (timing, budget). Timing and budget may be screened through qualification copy or forms, but screening does not solve the underlying constraint.
+- Read slices only above the floor in `crm-lead-source-quality-audit`: 30+ disqualified leads per slice [heuristic].
+- Quote counts, not adjectives. "Many say it is too expensive" is not a finding.
 
 ## Output format
 
@@ -52,9 +56,19 @@ End with:
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for disqualification reason miner. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: cluster the rejection reasons, trace each cluster back to targeting, creative or form, and stop at the two upstream fixes with the widest reach.
+Input: 120 disqualified leads, mature cohort. Reasons: wrong company size 42, no budget 24, student or job seeker 19, wrong country 12, other 23.
+
+| Reason | Count | Share | Fixable upstream | Action |
+|---|---|---|---|---|
+| Wrong company size | 42 | 35% | yes | add a size qualifier to the form, exclude small companies in targeting |
+| No budget | 24 | 20% | partly | state price range on the page |
+| Student or job seeker | 19 | 16% | yes | add title exclusions |
+| Wrong country | 12 | 10% | yes | geo targeting check |
+| Other | 23 | 19% | n/a | under 20%, taxonomy is usable |
+
+Decision: fix the form and targeting. Approval needed: yes. Missing data: how many leads in total came in, so rates against all leads can be read.
 
 ## Guardrails
 

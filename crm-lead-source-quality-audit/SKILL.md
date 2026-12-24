@@ -37,6 +37,10 @@ Do not use this skill for broad lead-generation advice without source, CRM, sale
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- Sample floor: a source or campaign gets a firm verdict only with 30+ leads AND 10+ qualified or closed outcomes in the window. Below that the read is `directional`. Below 30 leads it is `no verdict` [heuristic]. This is the one home for this floor. Other lead quality skills cite it.
+- Maturity rule: only judge lead cohorts older than the account's typical lead-to-opportunity time. When that time is unknown, use 60 days and say so [heuristic]. Younger leads are still moving, so leave them out of quality rates.
+- Judge sources on cost per qualified lead from the mature cohort, not cost per lead.
+- Budget moves from this audit are capped at 20% per week per source [heuristic]. Bigger moves are an approval ask with a stated reason.
 
 ## Output format
 
@@ -52,9 +56,17 @@ End with:
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for crm lead source quality audit. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: rank sources by what happened downstream rather than by cost per lead, and stop at a budget reallocation the owner can approve.
+Input: CRM export for leads created 90 to 150 days ago. Typical lead-to-opportunity time 45 days, so this cohort is mature. Newer leads are excluded.
+
+| Source | Spend | Leads | Qualified | Rate | Cost per qualified | Read |
+|---|---|---|---|---|---|---|
+| Google Search | $9,600 | 120 | 18 | 15.0% | $533 | firm: 120 leads, 18 outcomes |
+| LinkedIn | $7,040 | 64 | 6 | 9.4% | $1,173 | directional: only 6 outcomes |
+| Meta | n/a | 28 | 1 | 3.6% | n/a | no verdict: under 30 leads |
+
+Decision: monitor. Do not move budget on the LinkedIn gap yet. Recheck after 10+ outcomes. Approval needed: no change proposed. Missing data: Meta spend `[MISSING - to verify]`, and how "qualified" is defined in the CRM.
 
 ## Guardrails
 

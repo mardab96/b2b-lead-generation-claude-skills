@@ -37,6 +37,10 @@ Do not use this skill for broad lead-generation advice without source, CRM, sale
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- Report volume and quality separately. Leads this week are volume. Quality comes from mature cohorts and is reported with its cohort date.
+- Apply the floors in `crm-lead-source-quality-audit` to every quality claim. Say `directional` or `no verdict` when it applies.
+- One highest-priority action, with owner and a stated check date. A readout with five equal actions has no priority.
+- Do not report a trend from fewer than 3 mature cohorts [heuristic].
 
 ## Output format
 
@@ -52,9 +56,17 @@ End with:
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for weekly b2b lead gen readout. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: separate facts from hypotheses, name what needs approval, and stop at one page the owner can act on.
+Input: this week 62 leads (last week 55). Mature cohort from 8 weeks ago: 70 leads, 10 qualified (14%). Spend flat. Median first touch rose from 3 to 7 hours.
+
+| Item | Read | Confidence |
+|---|---|---|
+| Volume | 62 vs 55, +13% | medium, one week |
+| Quality (cohort 8 weeks ago) | 10 of 70 qualified, 14% | directional: 10 outcomes, one cohort, no trend |
+| Follow-up | median first touch 3 to 7 hours | high |
+
+Highest-priority action: find why first touch slowed (rep leave, routing change). Owner: sales lead. Check date: next Monday. Approval ask: none. Missing data: cohorts from the 2 weeks before, to read a trend.
 
 ## Guardrails
 

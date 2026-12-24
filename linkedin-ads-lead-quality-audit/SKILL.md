@@ -37,6 +37,10 @@ Do not use this skill for broad lead-generation advice without source, CRM, sale
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- Lead Gen Form fills are prefilled by the member's profile. Check whether junk and outdated data show up before blaming the audience.
+- Compare campaigns and audiences on mature-cohort qualified rate, using `crm-lead-source-quality-audit` floors.
+- Check seniority and company-size mix against the ICP in the actual leads, not in the targeting settings.
+- Check whether a conversion API or CRM sync exists to feed back qualified leads.
 
 ## Output format
 
@@ -52,9 +56,16 @@ End with:
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for linkedin ads lead quality audit. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: pair campaign data with CRM feedback, report cost per qualified lead rather than cost per lead, and stop at scale, fix or pause.
+Input: Lead Gen Form campaign, mature cohort. 140 leads, 11 qualified (7.9%). 40% of leads have a free-mail address. Landing-page campaign: 38 leads, 9 qualified (24%), same audience.
+
+| Campaign | Leads | Qualified | Rate | Read |
+|---|---|---|---|---|
+| Lead Gen Form | 140 | 11 | 7.9% | firm: 140 leads, 11 outcomes |
+| Landing page | 38 | 9 | 24% | directional: 38 leads, 9 outcomes |
+
+Decision: test a work-email requirement and one qualifying question in the form, then monitor. Approval needed: yes. Missing data: spend per campaign `[MISSING - to verify]`, sync status.
 
 ## Guardrails
 

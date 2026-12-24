@@ -37,6 +37,10 @@ Do not use this skill for broad lead-generation advice without source, CRM, sale
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- Check the lawful basis and opt-out for the list first. Say what is unknown. Do not give legal advice. Consent questions go to the owner.
+- One goal per email, and the goal matches the reader's stage. A trial-stage reader does not need a company story.
+- Read replies, unsubscribes and complaints before opens. Opens are a soft signal because mail clients can load the pixel automatically.
+- Judge a sequence on downstream stage movement for mature cohorts, using the rules in `crm-lead-source-quality-audit`.
 
 ## Output format
 
@@ -52,9 +56,17 @@ End with:
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for email nurture sequence review. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: mark each email as earning the next one or not, and stop at a sequence edit list, never rewriting live emails.
+Input: 6-email nurture to webinar registrants, sent over 21 days. Each email asks for a demo. Unsubscribes rise from email 4. No consent note in the export.
+
+| Finding | Evidence | Lead quality impact | Action | Confidence |
+|---|---|---|---|---|
+| Same demo ask in all six | sequence text | no stepping stone, reader stage ignored | email 1 to 3 teach, email 4 offers a short call | medium |
+| Unsubscribes rise from email 4 | export | list is being pushed too hard | cut email 5, ask for a one-line reply instead | medium |
+| Lawful basis unknown | no note | compliance unknown | owner confirms the basis for webinar registrants | high |
+
+Decision: fix. Approval needed: yes, the sequence is live. Missing data: unsubscribe and reply counts per email.
 
 ## Guardrails
 

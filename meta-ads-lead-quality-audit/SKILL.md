@@ -37,6 +37,10 @@ Do not use this skill for broad lead-generation advice without source, CRM, sale
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- Instant forms are easy to submit, so fake or low-intent leads are common. Check junk rate (invalid email, duplicates, nonsense names) first.
+- Compare form types, ad sets and placements on mature-cohort qualified rate, using the floors in `crm-lead-source-quality-audit`.
+- A form with more friction can raise quality at lower volume. Name the tradeoff.
+- Check lead speed. Slow follow-up depresses quality on any source, so test it before blaming Meta.
 
 ## Output format
 
@@ -52,9 +56,17 @@ End with:
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for meta ads lead quality audit. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: judge the lead form and the ad on qualification strength, and stop at form and creative changes the owner can approve.
+Input: one Meta instant-form campaign, mature cohort. 180 leads. 27 invalid or duplicate (15%). Of the 153 valid, 9 qualified (5.9%). Median first touch 26 hours.
+
+| Finding | Evidence | Lead quality impact | Action | Confidence |
+|---|---|---|---|---|
+| 15% junk | 27 of 180 | wastes sales time and optimization | add a "higher intent" step or a confirmation question | medium |
+| Qualified 5.9% of valid | 9 of 153 | directional: 9 outcomes | read again with 10+ outcomes | low |
+| 26-hour median first touch | CRM | suppresses quality on any source | test faster follow-up before changing targeting | medium |
+
+Decision: fix follow-up and the form, then monitor. Approval needed: yes. Missing data: spend `[MISSING - to verify]`.
 
 ## Guardrails
 

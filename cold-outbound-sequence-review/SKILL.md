@@ -22,7 +22,7 @@ Once delivery is not the issue, the cause is almost always one of four things, a
 Better with:
 
 - reply rate, positive reply rate and unsubscribe rate per step
-- open rate, treated as a soft signal because Apple Mail Privacy Protection fires the pixel on delivery
+- open rate, treated as a soft signal because Apple's Protect Mail Activity, where a recipient has it enabled, downloads remote content such as the tracking pixel on delivery
 - examples of the replies, especially negative ones
 - what you are actually selling and the deal size
 
@@ -69,13 +69,15 @@ The one number that tells you whether the change worked, and how long before it 
 
 ## Practical example
 
+Illustrative made-up case, not a real company.
+
 A five-step sequence to heads of finance at companies with 50 to 200 staff, sending on days 1, 3, 5, 8 and 12.
 
 The opener spends two sentences about the sender's company and a request for fifteen minutes. Steps two through five are progressively shorter versions of the same request, ending with a breakup email. Reply rate is 0.4%, unsubscribes 1.1%.
 
 The verdict is the ask, not the copy. Nothing in the sequence asks a question that can be answered in a line, so every step demands the same expensive yes and the recipient has no cheap way to engage. The unsubscribe rate exceeding the reply rate confirms the message is arriving and being rejected rather than missed.
 
-The opener is rewritten around a single answerable question about how they handle a specific month-end task. The cadence drops from five steps in twelve days to three in fifteen. The measure is positive reply rate, read after 200 sends, not before.
+The opener is rewritten around a single answerable question about how they handle a specific month-end task. The cadence drops from five steps in twelve days to three in fifteen. The measure is positive reply rate, read after 200 sends [heuristic], not before.
 
 ## Guardrails
 

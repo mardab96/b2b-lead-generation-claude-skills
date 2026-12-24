@@ -38,6 +38,10 @@ Do not use this skill for broad lead-generation advice without source, CRM, sale
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- Match the magnet to the buyer stage. A broad checklist attracts early readers, a pricing calculator attracts late ones.
+- Compare magnets by qualified rate on mature cohorts, using the floors in `crm-lead-source-quality-audit`, not by downloads.
+- Check the promise on the ad, the page and the delivered file match. A different file than promised is a trust break.
+- Do not claim content performance without the downstream data.
 
 ## Output format
 
@@ -53,9 +57,16 @@ End with:
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for lead magnet offer fit. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: score the magnet on buyer stage, pain relevance, qualification strength and follow-up value, and stop at keep, rework or drop.
+Input: two magnets, mature cohort. "Industry trends report": 210 downloads, 6 qualified (2.9%). "ROI calculator": 45 downloads, 9 qualified (20%).
+
+| Magnet | Downloads | Qualified | Rate | Read |
+|---|---|---|---|---|
+| Trends report | 210 | 6 | 2.9% | directional: 6 outcomes |
+| ROI calculator | 45 | 9 | 20% | directional: 45 leads, 9 outcomes |
+
+Reading: the calculator draws fewer but later-stage leads. Decision: collect spend, tracking-confidence, and follow-up-capacity data before considering a 20% calculator-budget test. Approval needed: no budget change proposed. Missing data: spend per magnet, tracking confidence, and follow-up capacity `[MISSING - to verify]`.
 
 ## Guardrails
 

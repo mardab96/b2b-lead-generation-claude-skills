@@ -37,6 +37,10 @@ Do not use this skill for broad lead-generation advice without source, CRM, sale
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- Need 10+ decided proposals (won plus lost) before calling a pattern [heuristic]. Below that, list cases, do not generalise.
+- Compare wins and losses on price, timeline, champion, competitor, and how late the decision-maker joined.
+- Treat buyer-stated reasons and seller-assumed reasons as two columns. When they differ, say so.
+- Do not name individual sellers or buyers.
 
 ## Output format
 
@@ -52,9 +56,16 @@ End with:
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for proposal win loss review. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: find the pattern the losses share, trace it upstream to targeting or messaging, and stop at what to change before the next proposal.
+Input: 16 decided proposals in 12 months. 6 won, 10 lost. In 7 of 10 losses the decision-maker first appeared after the proposal. In all 6 wins the decision-maker joined a call before it. Seller notes blame price in 8 of 10 losses. Buyer feedback exists for only 3.
+
+| Finding | Evidence | Action | Confidence |
+|---|---|---|---|
+| Late decision-maker in losses | 7 of 10 vs 0 of 6 | require a decision-maker call before sending a proposal | medium |
+| Price blamed by sellers | 8 of 10 notes, 3 buyer confirmations | collect buyer reasons, do not cut prices yet | low |
+
+16 decided clears the 10 floor. Decision: process test. Approval needed: yes, sales process change. Missing data: buyer reasons for the other 7 losses.
 
 ## Guardrails
 

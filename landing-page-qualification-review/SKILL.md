@@ -37,6 +37,10 @@ Do not use this skill for broad lead-generation advice without source, CRM, sale
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- A qualifying page should repel as well as attract. Look for who it is for, who it is not for, price range or minimum, and what happens after submit.
+- Judge from the lead data: which wrong-fit leads arrived, and what on the page invited them.
+- Do not remove friction blindly. If the problem is lead quality, one qualifying question can raise quality at lower volume.
+- Name the volume tradeoff in the recommendation.
 
 ## Output format
 
@@ -52,9 +56,17 @@ End with:
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for landing page qualification review. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: judge the page on who it filters out, not on who it attracts, and stop at the qualification changes worth testing.
+Input: page for a consulting offer. Headline "Grow your business". No price range. Form has email only. Leads are mostly sole traders.
+
+| Finding | Evidence | Lead quality impact | Action | Confidence |
+|---|---|---|---|---|
+| Headline names no buyer | page text | any business feels invited | name the buyer: "for B2B teams of 10 to 200" | medium |
+| No price signal | page | price-sensitive leads self-select in | state a starting price range | medium |
+| Email-only form | form | no qualification data | add company size | medium |
+
+Tradeoff: volume will fall. Decision: test on one campaign for one mature cohort. Approval needed: yes, page change. Missing data: current qualified rate.
 
 ## Guardrails
 

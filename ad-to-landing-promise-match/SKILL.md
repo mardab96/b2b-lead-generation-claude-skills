@@ -37,6 +37,10 @@ Do not use this skill for broad lead-generation advice without source, CRM, sale
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- Compare in a fixed order: audience, outcome, offer, proof, CTA, commitment. Report the first break, because later ones may follow from it.
+- Contradiction beats omission beats tone drift. Only contradictions and omissions justify page or ad changes.
+- Check the exact URL the ad sends to, on mobile, after any redirect. A page that differs from the one the team reviews is a finding.
+- The commitment asked must not exceed the commitment promised. A "free audit" ad that lands on a "book a demo with budget" form is a commitment mismatch.
 
 ## Output format
 
@@ -52,9 +56,17 @@ End with:
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for ad to landing promise match. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: line up the ad promise, the page headline and the CTA side by side, name every mismatch, and stop at a rewrite brief the owner can approve.
+Input: LinkedIn ad "Free audit of your onboarding emails, no call needed". Landing page headline "Book a demo". Form asks company size, role and monthly budget. Leads say they "did not expect a sales call".
+
+| Mismatch | Type | Evidence | Fix |
+|---|---|---|---|
+| Ad promises a free audit, page headline sells a demo | offer | ad copy vs page | headline repeats the audit offer |
+| "No call needed" vs a demo booking path | commitment | CTA text | audit form with email and website only |
+| Budget field before any value | commitment | form | remove or move to the follow-up step |
+
+Decision: fix the page, then monitor lead quality over one mature cohort. Approval needed: yes, page and form change. Missing data: lead-to-qualified rate before the change.
 
 ## Guardrails
 

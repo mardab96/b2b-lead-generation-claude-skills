@@ -37,6 +37,10 @@ Do not use this skill for broad lead-generation advice without source, CRM, sale
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- Use only public material the user supplied or that is openly visible: ads libraries, public pages, public pricing. No scraping behind logins, no private data.
+- Compare angles (promise, proof, audience, price framing), not wording. Never recommend copying copy.
+- Every claim about a competitor needs a source link or screenshot. Otherwise label it `hypothesis`.
+- End with a gap the user could test, written as a hypothesis and one test, not a verdict that the competitor is winning.
 
 ## Output format
 
@@ -52,9 +56,17 @@ End with:
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for competitor lead angle review. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: name the angle each competitor is winning on, say which one you cannot credibly copy, and stop at one positioning move to test.
+Input: three competitor LinkedIn ads from the public ads library (screenshots supplied). All three lead with speed ("live in 7 days"). None shows a customer named on the ad. User's own ad leads with a feature list.
+
+| Finding | Evidence | Lead quality impact | Action | Confidence |
+|---|---|---|---|---|
+| All three promise speed | 3 screenshots | a crowded angle, may attract low-intent buyers | test an outcome angle once | low |
+| None names a customer | 3 screenshots | proof gap in the space | test one ad with a named customer, with permission | low |
+| User's ad lists features | own ad | no stated outcome | rewrite the first line around one outcome | medium |
+
+Decision: test. Hypothesis, not a verdict: an outcome plus named proof will beat speed claims. Approval needed: yes for any customer name. Missing data: competitors' actual results, which are not visible.
 
 ## Guardrails
 

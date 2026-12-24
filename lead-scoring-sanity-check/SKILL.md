@@ -51,6 +51,10 @@ Then call out:
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- Test the score against outcomes on a mature cohort: qualified rate by score band. A score that does not separate bands is decoration.
+- Read a band only with 30+ leads [heuristic]. Merge bands until each clears it.
+- Check what drives points. Activity points (opens, visits) reward engagement, not fit. Fit and intent should be separate columns.
+- Never change a live scoring model. Propose one change and a test.
 
 ## Output format
 
@@ -66,9 +70,17 @@ End with:
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for lead scoring sanity check. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: test each scoring rule against real outcomes, name the rules that predict nothing, and stop at a revised scoring model for approval.
+Input: 400 mature leads, scored 0 to 100. Bands: 0 to 30: 160 leads, 8 qualified. 31 to 60: 170 leads, 12 qualified. 61 to 100: 70 leads, 6 qualified. Points come mostly from email opens and page views.
+
+| Band | Leads | Qualified | Rate |
+|---|---|---|---|
+| 0 to 30 | 160 | 8 | 5.0% |
+| 31 to 60 | 170 | 12 | 7.1% |
+| 61 to 100 | 70 | 6 | 8.6% |
+
+Bands barely separate (5.0% to 8.6%, and only 26 outcomes in total). Score is mostly engagement. Decision: propose a fit column (size, role) next to intent, then test for one cohort. Approval needed: yes. Missing data: the full list of scoring rules.
 
 ## Guardrails
 

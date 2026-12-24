@@ -21,7 +21,7 @@ Each skill is a self-contained `SKILL.md` with explicit triggers, required input
 | 3 | Ad To Landing Promise Match | `ad-to-landing-promise-match` | Verifies that ads, landing page and CTA promise the same thing. |
 | 4 | B2b Audience Signal Audit | `b2b-audience-signal-audit` | Reviews targeting signals for job titles, industries, intent and exclusions. |
 | 5 | Landing Page Qualification Review | `landing-page-qualification-review` | Diagnoses whether the page attracts the right leads or just more leads. |
-| 6 | Form Friction Finder | `form-friction-finder` | Finds fields, steps and UX patterns that kill form completion. |
+| 6 | B2B Form Friction Finder | `b2b-form-friction-finder` | Finds fields, steps and UX patterns that kill form completion. |
 | 7 | Lead Scoring Sanity Check | `lead-scoring-sanity-check` | Tests scoring rules against real CRM outcomes and sales feedback. |
 | 8 | Crm Lead Source Quality Audit | `crm-lead-source-quality-audit` | Ranks lead sources by downstream stage, value and close rate. |
 | 9 | Sales Follow Up Speed Audit | `sales-follow-up-speed-audit` | Measures response time impact on qualification and conversion. |
@@ -41,7 +41,7 @@ Each skill is a self-contained `SKILL.md` with explicit triggers, required input
 
 | # | Skill | Folder | Purpose |
 |---|---|---|---|
-| 21 | Spam Folder Check | `spam-folder-check` | Checks whether your cold emails are reaching inboxes at all, from SPF, DKIM, DMARC and sending posture. |
+| 21 | Spam Folder Check | `spam-folder-check` | Looks for likely reasons your cold emails are not reaching inboxes, from pasted SPF, DKIM and DMARC records, message headers and sending posture. |
 | 22 | What to Say to This Company | `what-to-say-to-this-company` | Turns one target account into one specific opening angle, or says honestly that there is none. |
 | 23 | Meeting Prep in Five Minutes | `meeting-prep-five-minutes` | One page before a call: who they are, what to ask, what would disqualify them. |
 | 24 | Ghosted After the Demo | `ghosted-after-the-demo` | Works out why a good call went silent, and writes the message that might restart it. |
@@ -75,16 +75,27 @@ Most of the second ten need nothing exported. You paste an email, a transcript o
 
 ```bash
 git clone https://github.com/mardab96/b2b-lead-generation-claude-skills.git
-mkdir -p ~/.claude/skills
+mkdir -p ~/.claude/skills/scripts
 cp -r b2b-lead-generation-claude-skills/*-* \
-      b2b-lead-generation-claude-skills/scripts \
       b2b-lead-generation-claude-skills/references \
       ~/.claude/skills/
+cp b2b-lead-generation-claude-skills/scripts/email_auth_check.py \
+   b2b-lead-generation-claude-skills/scripts/pipeline_hygiene.py \
+   ~/.claude/skills/scripts/
 ```
+
+The two scripts are the only helpers the skills call. `scripts/README.md`, the self-test and the validator stay in the cloned folder, because other packs ship files with the same names.
+
+**Upgrading from an earlier install.** The skill `form-friction-finder` in this pack is now `b2b-form-friction-finder` (folder and `name:` both). The Landing Pages pack ships a different skill that still uses the old name, and in a shared `~/.claude/skills/` the two overwrote each other. The `cp` command above adds `b2b-form-friction-finder/` and removes nothing, so an older `~/.claude/skills/form-friction-finder/` stays in place. Do not delete it blindly: it may be the Landing Pages skill, or a copy you edited.
+
+1. Open `~/.claude/skills/form-friction-finder/SKILL.md` and read the `description:` line.
+2. It starts "Finds the fields, validation rules, error states and steps": that is the Landing Pages skill. Keep it.
+3. It starts "Finds fields, steps and UX patterns that kill form completion": that is this pack's earlier skill. Once `b2b-form-friction-finder/` is installed you may remove the old folder by hand, unless you edited it.
+4. Anything else: keep it.
 
 ### Option B: Other Claude environments
 
-The skills are plain Markdown with YAML frontmatter and work anywhere Claude can read files. Paste the relevant `SKILL.md` content into context when you want to use it.
+The skills are plain Markdown with YAML frontmatter and work anywhere Claude can read files. Paste the relevant `SKILL.md` content into context when you want to use it. A skill that cites a file under `references/` or `scripts/` works best installed as a folder, so those files resolve; if you paste only the `SKILL.md`, paste the cited file too.
 
 ## How to use
 
@@ -122,9 +133,10 @@ Use them to structure the work, not to hand over control of the account.
 
 ## Validate the pack
 
-Run the validator before publishing changes:
+Run the validator before publishing changes. Run it from inside the cloned folder; the install commands above do not copy it into `~/.claude/skills/`, because other packs ship a file with the same name.
 
 ```bash
+cd b2b-lead-generation-claude-skills
 python3 scripts/validate-skills.py
 ```
 

@@ -37,6 +37,10 @@ Do not use this skill for broad lead-generation advice without source, CRM, sale
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- Before adding budget, confirm four things on mature cohorts: cost per qualified lead is stable, tracking is trusted, follow-up can handle more volume, and the qualified rate did not fall as spend rose.
+- Step size is 20% per week at most [heuristic], and one source at a time, per `crm-lead-source-quality-audit`.
+- If any check fails, the answer is "not yet" with the single failing check named.
+- Do not scale on cost per lead.
 
 ## Output format
 
@@ -52,9 +56,18 @@ End with:
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for scale readiness check lead gen. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: answer spend or qualification first with evidence, and stop at a clear go or hold on more budget.
+Input: Google Search, mature cohorts. Cost per qualified lead $520, $540, $510 over three cohorts. Conversion import runs daily. Sales capacity: 2 reps, response median 3 hours. Qualified rate 15% at $8,000 spend and 15% at $9,600.
+
+| Check | Result |
+|---|---|
+| Stable cost per qualified lead | yes, $510 to $540 |
+| Tracking trusted | yes, daily import, count gap inside bands |
+| Follow-up capacity | yes, 3-hour median |
+| Qualified rate held when spend rose | yes, 15% both |
+
+Decision: scale in a step of 20%, so $9,600 to $11,520 per period. Re-read after the next mature cohort. Approval needed: yes, budget. Missing data: rep capacity limit in leads per week.
 
 ## Guardrails
 

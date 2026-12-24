@@ -21,6 +21,7 @@ Do not use this skill for broad lead-generation advice without source, CRM, sale
 - ad, landing page, lead form, CRM, call note, email or campaign data relevant to this diagnostic.
 - time window, traffic source, lead volume and downstream outcomes where available.
 - what decision the user is trying to make next: create, fix, scale, pause, brief sales or investigate.
+- the individual lead record: source, offer or asset, form answers, CRM fields, notes, consent context, and recent behavior where available.
 - If an input is missing, continue with a clearly marked assumption instead of inventing data.
 
 ## Analysis workflow
@@ -37,24 +38,42 @@ Do not use this skill for broad lead-generation advice without source, CRM, sale
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- Use only facts present in the lead record and notes. Never infer personal details, hobbies or health, and never add research from private sources.
+- State source and consent context in one line, and mark unknowns as `[MISSING - to verify]`.
+- Keep the brief to about 150 words [heuristic] so it is read before the call.
+- Lead with what the lead asked for, in their words. Then fit, then the suggested first question.
 
 ## Output format
 
-| Finding | Evidence | Lead quality impact | Recommended action | Confidence |
-|---|---|---|---|---|
-| Specific diagnostic claim | Data, screenshot, report, note or missing-data marker | Business or signal consequence | Smallest useful next step and owner | High / Medium / Low |
+SDR handoff brief, about 150 words [heuristic]:
+
+- Asked for: what the lead asked for, in their words.
+- Fit: role, company size and ICP fit, with unknowns marked.
+- Intent signals: behavior and source facts present in the record.
+- Source and consent context: one line.
+- Open questions: qualification gaps and likely objections to verify.
+- Opening questions: exactly three, tied to the source and asset.
 
 End with:
 
-- `Decision:` fix / test / monitor / ask for data / do not act yet
-- `Approval needed:` yes/no and what would change if approved
-- `Missing data:` only the inputs that would materially change the recommendation
+- `Decision:` hand off / ask for data / do not act yet
+- `Missing data:` only the inputs that would materially change the brief
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for sdr handoff brief generator. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: assemble source, intent signals, likely objections and the opening question into one brief a rep can read before dialling.
+Input: lead record. Name A. Rivera, role Head of Operations, company 80 staff, source Google Search "inventory software", form note "need to replace spreadsheets before Q1", budget field blank, 2 page views on pricing.
+
+Brief:
+- Asked for: replacing spreadsheets before Q1 (their words).
+- Fit: Head of Operations, 80 staff. Industry unknown `[MISSING - to verify]`.
+- Intent signals: 2 pricing page views, form submitted.
+- Source and consent context: Google Search, term "inventory software"; form submit, lawful basis for follow-up `[MISSING - to verify]`.
+- Open questions: budget blank.
+- Opening questions: (1) What breaks first in the spreadsheet process today? (2) What has to be live before Q1? (3) What were you checking on the pricing page?
+
+Decision: hand off. Missing data: industry, budget, lawful basis for follow-up.
 
 ## Guardrails
 

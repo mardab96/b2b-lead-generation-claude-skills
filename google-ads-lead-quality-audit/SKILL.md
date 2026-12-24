@@ -37,6 +37,10 @@ Do not use this skill for broad lead-generation advice without source, CRM, sale
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- Judge campaigns and search terms by qualified leads on a mature cohort, not form fills. Use the floor and maturity rules in `crm-lead-source-quality-audit`.
+- Check whether qualified outcomes are sent back to Google Ads, through offline conversion import or enhanced conversions for leads (the setup Google's help currently recommends first; the upload route has been moving to the Data Manager API, so confirm the current method in Google's help before advising a setup). Without it, Google Ads sees form fills but not which ones became qualified, and form fills are not quality.
+- Read search terms for intent: job seekers, students, vendors, competitor staff.
+- Do not pause a campaign on cost per lead alone. Cost per qualified lead decides.
 
 ## Output format
 
@@ -52,9 +56,16 @@ End with:
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for google ads lead quality audit. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: separate intent problems from match-type leaks, and stop at a negative keyword and match-type plan awaiting approval.
+Input: two Search campaigns, mature cohort. Brand: 40 leads, 12 qualified (30%), $2,000. Non-brand "crm software": 95 leads, 7 qualified (7%), $6,650. No offline import, optimizing form fills.
+
+| Campaign | Leads | Qualified | Rate | Spend | Cost per qualified | Read |
+|---|---|---|---|---|---|---|
+| Brand | 40 | 12 | 30% | $2,000 | $167 | firm |
+| Non-brand | 95 | 7 | 7% | $6,650 | $950 | directional: 7 outcomes |
+
+Search terms show job-seeker and "free" terms inside non-brand. Decision: fix the negative list and add a qualified-outcome feedback to Google Ads (offline conversion import or enhanced conversions for leads), then monitor. Approval needed: yes. Missing data: the CRM definition of qualified and import lag.
 
 ## Guardrails
 

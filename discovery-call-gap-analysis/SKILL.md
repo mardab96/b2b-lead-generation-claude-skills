@@ -75,6 +75,8 @@ Only when several calls were supplied: the gap that repeats and what it is costi
 
 ## Practical example
 
+Illustrative made-up case, not a real company.
+
 A 38-minute first call. Talk ratio 71% seller. The prospect described a manual reporting process in detail and said, at minute 22, "our finance director has been asking about this for a while."
 
 Everything except the incumbent was left unestablished. Nobody asked what the manual process costs in hours or money, nobody asked what timeline the finance director has in mind, and the finance director was never mentioned again in the remaining sixteen minutes.

@@ -37,6 +37,10 @@ Do not use this skill for broad lead-generation advice without source, CRM, sale
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- Use mature cohorts only, per `crm-lead-source-quality-audit`.
+- Find the stage with the largest absolute loss first. A bigger percent drop on a small stage matters less.
+- Check stage definitions before reading conversion. Skipped stages and one-day stages mean the stage does no work.
+- Look at response time and owner handoff before blaming lead quality.
 
 ## Output format
 
@@ -52,9 +56,18 @@ End with:
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for lead to opportunity drop off review. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: locate the stage where qualified leads stall, separate a process cause from a fit cause, and stop at one fix per stage.
+Input: mature cohort of 300 leads. Contacted 240. Meeting held 66. Opportunity 33. Closed-won 9.
+
+| Stage | Count | Conversion from previous | Lost |
+|---|---|---|---|
+| Lead to contacted | 240 of 300 | 80% | 60 |
+| Contacted to meeting | 66 of 240 | 27.5% | 174 |
+| Meeting to opportunity | 33 of 66 | 50% | 33 |
+| Opportunity to won | 9 of 33 | 27% | 24 |
+
+Largest absolute loss: contacted to meeting, 174 leads. Check first-touch timing and call attempts before changing ads. Decision: investigate follow-up. Approval needed: no. Missing data: attempts per lead and time to first touch.
 
 ## Guardrails
 

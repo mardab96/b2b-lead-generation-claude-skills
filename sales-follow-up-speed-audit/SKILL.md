@@ -37,6 +37,10 @@ Do not use this skill for broad lead-generation advice without source, CRM, sale
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- Measure time to first real touch (call, personal email) per lead, not auto-replies. Report the median and a slow-tail percentile.
+- Count business hours separately from clock hours, otherwise weekends read as slow responses.
+- Compare qualified rate by response band on a mature cohort, and note the confound: fast bands often get better leads or sources. Do not state a causal effect from this alone.
+- Do not quote outside benchmarks as fact. Use this account's own bands.
 
 ## Output format
 
@@ -52,9 +56,16 @@ End with:
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for sales follow up speed audit. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: measure real time to first contact against conversion, and stop at a routing or staffing change, not a lecture on speed.
+Input: mature cohort. First real touch within 1 hour: 60 leads, 14 qualified (23%). Over 24 hours: 45 leads, 5 qualified (11%). Median first touch 9 hours. Fast bands come mostly from the demo-request form.
+
+| Band | Leads | Qualified | Rate |
+|---|---|---|---|
+| Within 1 hour | 60 | 14 | 23% |
+| Over 24 hours | 45 | 5 | 11% |
+
+Confound: demo-request leads are faster and warmer, so speed alone is not proven as the cause. Decision: test an alert plus a 1-hour response rule on the slow forms for one mature cohort. Approval needed: yes, sales process. Missing data: source mix per band, business-hours median.
 
 ## Guardrails
 

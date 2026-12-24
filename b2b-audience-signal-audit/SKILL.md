@@ -37,6 +37,10 @@ Do not use this skill for broad lead-generation advice without source, CRM, sale
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- Judge each audience by downstream outcome, not click-through rate. Apply `crm-lead-source-quality-audit`.
+- Separate who was targeted from what they saw. A weak audience with weak creative is two findings, not one.
+- Check overlap between audiences. Two audiences sharing most of their reach cannot be compared as independent tests.
+- Say which targeting facts are self-reported (job title typed by the member) and which are inferred. Self-reported fields drift.
 
 ## Output format
 
@@ -52,9 +56,16 @@ End with:
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for b2b audience signal audit. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: score each targeting signal against who actually closes, flag the exclusions that are missing, and stop at a targeting change list awaiting approval.
+Input: LinkedIn, two audiences, mature cohort. A: job title "Head of Marketing", 52 leads, 11 qualified (21%). B: skill "SEO", 41 leads, 3 qualified (7%). Reach overlap between A and B reported at about 15%.
+
+| Audience | Leads | Qualified | Rate | Read |
+|---|---|---|---|---|
+| A | 52 | 11 | 21% | firm: 52 leads, 11 outcomes |
+| B | 41 | 3 | 7% | directional: only 3 outcomes |
+
+Overlap is low, so the two can be compared. Decision: keep A, test one tighter B variant before cutting it. Approval needed: yes for any budget move. Missing data: spend per audience `[MISSING - to verify]`.
 
 ## Guardrails
 

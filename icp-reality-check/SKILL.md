@@ -52,6 +52,10 @@ Then summarize:
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- Compare the stated ICP to who actually bought. Closed-won is the evidence; the deck is not.
+- Need 10+ closed-won deals before claiming a pattern [heuristic]. Below 10, call it `anecdotes`.
+- Compare won, lost and disqualified on the same dimensions: size, industry, role, source, deal size.
+- Separate "who we targeted" from "who bought". If they differ, say which is likelier to scale.
 
 ## Output format
 
@@ -67,9 +71,16 @@ End with:
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for icp reality check. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: put the stated ICP next to closed-won and closed-lost reality, name where they diverge, and stop at a corrected ICP the owner can sign off.
+Input: stated ICP is "SaaS companies, 50 to 500 staff". CRM has 14 closed-won deals in 18 months: 9 are 20 to 49 staff agencies, 5 are 50 to 500 staff SaaS. 40 lost deals are mostly SaaS 200+.
+
+| Finding | Evidence | Lead quality impact | Action | Confidence |
+|---|---|---|---|---|
+| Won deals skew to small agencies | 9 of 14 | the stated ICP excludes the segment accounting for 9 of 14 wins; test an agency-focused ad set as a hypothesis | test an agency-focused ad set and page | medium |
+| Lost deals skew to larger SaaS | 40 lost | long cycles, price fit | track as separate segment, do not drop | low |
+
+14 wins clears the 10 floor, so this is a pattern, not an anecdote. Decision: test. Approval needed: yes. Missing data: deal values and cycle length per segment.
 
 ## Guardrails
 

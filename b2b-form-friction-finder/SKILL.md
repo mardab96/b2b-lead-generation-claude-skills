@@ -1,9 +1,9 @@
 ---
-name: form-friction-finder
+name: b2b-form-friction-finder
 description: Finds fields, steps and UX patterns that kill form completion. Use when traffic reaches the form and stops there, or before adding another qualifying field.
 ---
 
-# Form Friction Finder
+# B2B Form Friction Finder
 
 Use the shared quality bar in `../references/output-standard.md` and `../references/skill-design-principles.md` when those files are available.
 
@@ -37,6 +37,10 @@ Do not use this skill for broad lead-generation advice without source, CRM, sale
 - If platform metrics and downstream data disagree, trust the downstream source for business quality and platform data for delivery mechanics.
 - If the issue could be tracking, offer, audience, page or follow-up, do not collapse it into one cause without evidence.
 - Do not recommend more budget until lead quality, follow-up and tracking confidence are separated.
+- Every field must feed a decision: routing, qualification or follow-up. A field nobody reads is cost with no return.
+- Friction is not always bad. If lead quality is the problem, adding one qualifying question can help. Decide from the lead quality data first.
+- Test the form yourself on a phone, with keyboard open and autofill on.
+- Read completion rate only with 200+ form starts per variant [heuristic]. Below that, report the finding as qualitative.
 
 ## Output format
 
@@ -52,9 +56,20 @@ End with:
 
 ## Practical example
 
-User: "Here are CRM stages, source data and sales notes for form friction finder. What should we change before the next campaign move?"
+Illustrative made-up account, not a real advertiser.
 
-Assistant should: list every field and step by drop-off cost, separate friction that qualifies from friction that only blocks, and stop at a shortlist to remove.
+Input: a 9-field B2B form (name, email, phone, company, size, role, budget, country, message). Completion rate 11%, 310 starts. Sales says leads are weak. Test on a phone shows the keyboard hides the submit button.
+
+| Field | Used by | Keep |
+|---|---|---|
+| Name, email | follow-up | yes |
+| Phone | nobody calls | no, make optional |
+| Company, size, role | routing and qualification | yes |
+| Budget | none yet | move to the first call |
+| Country | routing | yes |
+| Message | rarely read | optional |
+
+Mobile submit button hidden is a blocker. Decision: fix the button, trim to 6 fields, then monitor quality on a mature cohort. 310 starts clears the 200 floor for a before and after read. Approval needed: yes, live form change.
 
 ## Guardrails
 
